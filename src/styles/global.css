@@ -48,6 +48,7 @@ h4 {
 
 h1 {
   font-size: var(--text-4xl);
+  font-weight: 700;
 }
 
 h2 {
@@ -136,9 +137,6 @@ button {
   }
 }
 
-@media (min-width: 900px) {
-  main,
-  footer {
-    margin-left: var(--rail-width);
-  }
+main {
+  padding-top: var(--nav-height);
 }

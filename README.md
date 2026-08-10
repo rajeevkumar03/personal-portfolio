@@ -1,20 +1,30 @@
-# Meetu Malhotra — portfolio (noir / command-palette concept)
+# Meetu Malhotra — portfolio (reference-matched concept)
 
 A second, independent design exploration of the same portfolio — see the
 primary project for the original. Built with [Astro](https://astro.build) +
 TypeScript, static output, no React.
 
-**Design concept**: dark, terminal-adjacent ("night shift"), built around a
-command palette (`⌘K` / `Ctrl+K`) as primary navigation, with a minimal
-always-visible tick-mark rail as the discoverable fallback. Dark-only by
-design — the palette pattern (VS Code, Raycast, Linear) lives naturally in
-dark UI, so the mood and the interaction reinforce each other rather than
-being decoration layered on top. There's no light mode here; if you want
-one, say so and I'll add it.
+**Design concept**: closely matches the look and feel of
+https://arjun-bhaybhang.great-site.net/ at the user's explicit request —
+black background, warm beige/latte accents, Poppins throughout, simple
+fixed top nav, tagged project cards, bottom tech marquee. Colors are
+original approximations of that palette (no access to their source file,
+only the rendered page), not lifted values; the layout/section patterns
+are recreated independently in Astro, not copied code.
 
-This project is fully independent of the primary one — separate repo,
-separate content data files (same underlying facts, copied not imported),
-separate everything. Nothing here touches the original site.
+Two deliberate departures from the reference, both discussed with the user
+before building:
+- **No Testimonials section.** Their site has real quotes from named
+  clients; nothing equivalent exists for Meetu, and testimonials get
+  fabricated for no one on this project — see `src/data/site.ts`'s
+  `openGaps` if real ones become available later.
+- **Nav never hides.** Their nav collapses behind a hamburger on mobile;
+  this one wraps instead of hiding, since a hidden-with-no-fallback nav is
+  exactly what broke navigation on the primary project's first draft.
+
+This project is fully independent — separate repo, separate content data
+files (same underlying facts, copied not imported), nothing shared with
+the primary project.
 
 ## Local development
 
@@ -23,31 +33,14 @@ npm install
 npm run dev
 ```
 
-Opens at `http://localhost:4322` (deliberately different from the primary
-project's `4321` so both can run side by side).
+Opens at `http://localhost:4322` (different from the primary project's
+`4321` so both can run side by side).
 
 ```bash
 npm run build    # production build to dist/
 npm run preview  # serve the production build locally
 npm run check    # type-check .astro files
 ```
-
-## The command palette
-
-`src/components/CommandPalette.astro`. Built on the native `<dialog>`
-element's `showModal()` rather than a hand-rolled modal — that gives real
-focus-trapping, native Escape-to-close, and a `::backdrop` for the dim/blur,
-all without extra JS. The command list (sections + actions: copy email,
-open LinkedIn/Scholar, download headshot) is authored once in the
-component's frontmatter and serialized into a `<script type="application/json">`
-tag that the inline client script reads — so there's exactly one source of
-truth for the command list, not one in HTML and a duplicate in JS.
-
-Keyboard: `⌘K`/`Ctrl+K` to open or close from anywhere, type to filter,
-`↑`/`↓` to move, `Enter` to activate, `Esc` or click-outside to dismiss.
-
-To add a new command: add an entry to `navCommands` or `actionCommands` in
-that file's frontmatter — no other changes needed.
 
 ## Editing content
 
@@ -56,29 +49,29 @@ Same pattern as the primary project — everything factual lives in
 
 | File | Covers |
 |---|---|
-| `src/data/site.ts` | Name, headline, bio, copy-paste bio, `identityTicker` (hero's rotating word list), contact links |
+| `src/data/site.ts` | Name, headline, bio, copy-paste bio, `identityTicker` (the role tags in About), contact links |
 | `src/data/roles.ts` | Career history |
+| `src/data/projects.ts` | Work section cards — each cross-references its source role in `roles.ts` |
 | `src/data/education.ts` | Degrees |
 | `src/data/publications.ts` | Research publications |
 | `src/data/credentials.ts` | Certifications, fellowships, memberships |
-| `src/data/skills.ts` | Skill groups |
+| `src/data/skills.ts` | Skill groups (About) — `TechMarquee.astro` pulls a curated subset directly, edit that component's `tools` array to change the marquee |
 | `src/data/talks.ts`, `src/data/volunteering.ts` | Empty by design — see `openGaps` in `site.ts` |
 
 ## Assets
 
-Same structure as the primary project: `src/assets/headshot.jpg` (optimized
-inline use), `public/images/headshot-download.jpg` (download link + JSON-LD
-`image`), `public/images/og-default.jpg` (regenerate with
-`node scripts/generate-og-image.mjs` if headline/hero copy changes),
+Same structure as the primary project: `src/assets/headshot.jpg`
+(optimized inline use), `public/images/headshot-download.jpg` (download
+link + JSON-LD `image`), `public/images/og-default.jpg` (regenerate with
+`node scripts/generate-og-image.mjs` if headline copy changes),
 `public/favicon.svg`.
 
 ## Fonts
 
-Self-hosted, latin-subset, `font-display: swap`, IBM Plex Mono (display +
-mono accents) and IBM Plex Sans (body) — kept under `src/fonts/` (not
-`public/`) from the start this time, so Vite resolves/hashes them correctly
-under any deploy base path without the migration the primary project needed
-partway through.
+Self-hosted Poppins (matches the reference site's actual typeface),
+latin-subset, `font-display: swap`, kept under `src/fonts/` (not
+`public/`) so Vite resolves/hashes them correctly under any deploy base
+path.
 
 ## Deploy — GitHub Pages
 
@@ -97,8 +90,7 @@ the repo path — the workflow adds that separately).
 ### Deploying under a subpath
 
 Every hand-written root-relative href/src in this project goes through
-`src/lib/paths.ts`'s `withBase()` or `src/lib/seo.ts`'s `absoluteUrl()` —
-including inside the command palette's JSON command data — so the whole
-site, palette included, works correctly whether served from the domain
-root or `/<repo-name>/`. Route any new root-relative reference through one
-of those two helpers.
+`src/lib/paths.ts`'s `withBase()` or `src/lib/seo.ts`'s `absoluteUrl()`, so
+the whole site works correctly whether served from the domain root or
+`/<repo-name>/`. Route any new root-relative reference through one of those
+two helpers.

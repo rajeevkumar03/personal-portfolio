@@ -1,0 +1,56 @@
+---
+// Bottom tech strip, matching the reference site's tech marquee. Curated
+// from the full list in src/data/skills.ts — the most recognizable names,
+// not a duplicate of every item.
+const tools = ['Python', 'R', 'SQL', 'AWS', 'Pandas', 'Scikit-learn', 'Seaborn', 'Jupyter'];
+---
+
+<div class="marquee" role="presentation">
+  <div class="marquee-track">
+    {[...tools, ...tools].map((tool) => <span class="marquee-item">{tool}</span>)}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    border-block: 1px solid var(--color-line);
+    background: var(--color-surface);
+    padding-block: var(--space-5);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: var(--space-8);
+    animation: marquee-scroll 22s linear infinite;
+  }
+
+  .marquee-item {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-latte);
+    white-space: nowrap;
+  }
+
+  @keyframes marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: center;
+    }
+    .marquee-item:nth-child(n + 9) {
+      display: none;
+    }
+  }
+</style>

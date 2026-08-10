@@ -1,0 +1,95 @@
+---
+// Simple fixed top bar, matching the reference site's actual nav structure
+// (name + role left, text links right, dark bg) rather than the earlier
+// rail/command-palette concept — restyle done at the user's explicit
+// request to match https://arjun-bhaybhang.great-site.net/ look and feel.
+// Unlike that reference, links stay visible at every width (wrap instead
+// of hiding behind a hamburger) — a hidden-with-no-fallback nav broke
+// navigation entirely on the primary project's first draft.
+import { site } from '../data/site';
+import { withBase } from '../lib/paths';
+
+const items = [
+  { id: 'about', label: 'About', href: withBase('/#about') },
+  { id: 'career', label: 'Career', href: withBase('/#career') },
+  { id: 'work', label: 'Work', href: withBase('/#work') },
+  { id: 'research', label: 'Research', href: withBase('/#research') },
+  { id: 'recognition', label: 'Recognition', href: withBase('/#recognition') },
+  { id: 'education', label: 'Education', href: withBase('/#education') },
+  { id: 'contact', label: 'Contact', href: withBase('/#contact') },
+];
+---
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href={withBase('/')} class="nav-brand">
+      {site.name} <span class="nav-brand-role">| &nbsp;Data Scientist</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        {
+          items.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: var(--z-nav);
+    min-height: var(--nav-height);
+    background: var(--color-void);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .nav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding-block: var(--space-4);
+  }
+
+  .nav-brand {
+    font-weight: 700;
+    font-size: var(--text-md);
+    color: var(--color-beige);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .nav-brand-role {
+    color: var(--color-latte);
+    font-weight: 500;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links a {
+    color: var(--color-latte);
+    font-weight: 500;
+    font-size: var(--text-sm);
+    text-decoration: none;
+    padding: var(--space-2) 0;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    color: var(--color-text);
+  }
+</style>

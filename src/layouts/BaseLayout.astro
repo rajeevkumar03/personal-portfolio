@@ -2,10 +2,10 @@
 import '../styles/global.css';
 import { personJsonLd, absoluteUrl } from '../lib/seo';
 import { withBase } from '../lib/paths';
-import Rail from '../components/Rail.astro';
+import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import plexMonoBoldUrl from '../fonts/ibm-plex-mono-latin-600-normal.woff2?url';
-import plexSansRegularUrl from '../fonts/ibm-plex-sans-latin-400-normal.woff2?url';
+import poppinsBoldUrl from '../fonts/poppins-latin-700-normal.woff2?url';
+import poppinsRegularUrl from '../fonts/poppins-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -47,14 +47,14 @@ const jsonLdBlocks = [personSchema, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <link rel="preload" href={plexMonoBoldUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={plexSansRegularUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={poppinsBoldUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={poppinsRegularUrl} as="font" type="font/woff2" crossorigin />
 
     {jsonLdBlocks.map((block) => <script type="application/ld+json" is:inline set:html={JSON.stringify(block)} />)}
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
-    <Rail />
+    <Nav />
     <main id="main">
       <slot />
     </main>
