@@ -21,6 +21,14 @@
   --color-surface: #0d0d0d; /* raised panels: cards */
   --color-danger: #e08376;
 
+  /* Overview section only: their reference renders these as WebGL/canvas
+     3D icon cards with a teal outline on a purple-navy fill. Kept as CSS +
+     SVG here (this project's agreed effects budget is CSS/SVG, no WebGL) —
+     approximates the same read (teal-bordered card, gradient icon,
+     purple-navy surface) without the 3D. */
+  --color-overview-surface: #17142b;
+  --color-overview-border: #2dd4bf;
+
   /* kept as aliases so existing signal/warm references still resolve
      during the restyle — signal now maps to latte, warm to beige */
   --color-signal: var(--color-latte);
