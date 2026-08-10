@@ -1,35 +1,45 @@
 ---
+// Matches the reference site's heading pattern (small uppercase eyebrow +
+// big bold Poppins title) used for both "INTRODUCTION / Overview" and
+// "MY JOURNEY / Work Experience" — same treatment as the hero's h1.
 interface Props {
-  slug: string;
+  eyebrow: string;
   title: string;
   lede?: string;
 }
-const { slug, title, lede } = Astro.props;
+const { eyebrow, title, lede } = Astro.props;
 ---
 
 <div class="section-heading">
-  <p class="numeric slug" aria-hidden="true">// {slug}</p>
+  <p class="eyebrow">{eyebrow}</p>
   <h2>{title}</h2>
   {lede && <p class="lede">{lede}</p>}
 </div>
 
 <style>
   .section-heading {
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-7);
   }
 
-  .slug {
-    color: var(--color-signal);
-    font-size: var(--text-xs);
-    margin-bottom: var(--space-2);
+  .eyebrow {
+    color: var(--color-latte);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    margin: 0 0 var(--space-3);
   }
 
   h2 {
-    margin-bottom: var(--space-3);
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 var(--space-3);
   }
 
   .lede {
     max-width: var(--measure);
     opacity: 0.8;
+    margin: 0;
   }
 </style>

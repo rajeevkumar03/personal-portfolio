@@ -1,4 +1,5 @@
 ---
+import SectionHeading from './SectionHeading.astro';
 import { site } from '../data/site';
 import { skillGroups } from '../data/skills';
 
@@ -23,8 +24,7 @@ const starPath = 'M50,5 L61,39 L95,50 L61,61 L50,95 L39,61 L5,50 L39,39 Z';
 ---
 
 <section id="about" class="container about">
-  <p class="eyebrow">Introduction</p>
-  <h2 class="overview-title">Overview</h2>
+  <SectionHeading eyebrow="Introduction" title="Overview" />
 
   <div class="about-copy">
     {site.aboutParagraphs.map((p) => <p>{p}</p>)}
@@ -70,22 +70,6 @@ const starPath = 'M50,5 L61,39 L95,50 L61,61 L50,95 L39,61 L5,50 L39,39 Z';
   .about {
     padding-block: var(--space-9);
     border-top: 1px solid var(--color-line);
-  }
-
-  .eyebrow {
-    color: var(--color-latte);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    margin: 0 0 var(--space-3);
-  }
-
-  .overview-title {
-    font-size: var(--text-3xl);
-    font-weight: 700;
-    color: var(--color-text);
-    margin: 0 0 var(--space-7);
   }
 
   .about-copy p {
