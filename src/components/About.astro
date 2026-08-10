@@ -1,7 +1,6 @@
 ---
 import { site } from '../data/site';
 import { skillGroups } from '../data/skills';
-import { withBase } from '../lib/paths';
 
 // "Overview" cards — their reference renders these as rotating WebGL/canvas
 // 3D icon models (teal-bordered card, purple-navy fill, iridescent gem).
@@ -27,34 +26,19 @@ const starPath = 'M50,5 L61,39 L95,50 L61,61 L50,95 L39,61 L5,50 L39,39 Z';
   <p class="eyebrow">Introduction</p>
   <h2 class="overview-title">Overview</h2>
 
-  <div class="about-grid">
-    <div class="about-copy">
-      {site.aboutParagraphs.map((p) => <p>{p}</p>)}
+  <div class="about-copy">
+    {site.aboutParagraphs.map((p) => <p>{p}</p>)}
 
-      <div class="skills">
-        {
-          skillGroups.map((group) => (
-            <div class="skill-group">
-              <p class="skill-label numeric">{group.group}</p>
-              <p class="skill-items">{group.items.join(' · ')}</p>
-            </div>
-          ))
-        }
-      </div>
+    <div class="skills">
+      {
+        skillGroups.map((group) => (
+          <div class="skill-group">
+            <p class="skill-label numeric">{group.group}</p>
+            <p class="skill-items">{group.items.join(' · ')}</p>
+          </div>
+        ))
+      }
     </div>
-
-    <aside class="bio-card" aria-label="Copy-friendly bio and headshot">
-      <p class="bio-card-label numeric">// for event pages &amp; intros</p>
-      <p class="bio-text" id="copy-bio-text">{site.copyBio}</p>
-      <div class="bio-actions">
-        <button type="button" id="copy-bio-btn" class="btn" data-default-label="Copy bio">
-          Copy bio
-        </button>
-        <a class="btn" href={withBase('/images/headshot-download.jpg')} download="meetu-malhotra-headshot.jpg">
-          Download headshot
-        </a>
-      </div>
-    </aside>
   </div>
 
   <ul class="overview-cards" aria-label="Highlighted skills">
@@ -82,25 +66,6 @@ const starPath = 'M50,5 L61,39 L95,50 L61,61 L50,95 L39,61 L5,50 L39,39 Z';
   </ul>
 </section>
 
-<script is:inline>
-  (function () {
-    const btn = document.getElementById('copy-bio-btn');
-    const text = document.getElementById('copy-bio-text');
-    if (!btn || !text) return;
-    btn.addEventListener('click', async function () {
-      try {
-        await navigator.clipboard.writeText(text.textContent || '');
-        btn.textContent = 'Copied';
-        setTimeout(function () {
-          btn.textContent = btn.dataset.defaultLabel || 'Copy bio';
-        }, 1800);
-      } catch (e) {
-        btn.textContent = 'Select the text above to copy';
-      }
-    });
-  })();
-</script>
-
 <style>
   .about {
     padding-block: var(--space-9);
@@ -123,11 +88,6 @@ const starPath = 'M50,5 L61,39 L95,50 L61,61 L50,95 L39,61 L5,50 L39,39 Z';
     margin: 0 0 var(--space-7);
   }
 
-  .about-grid {
-    display: grid;
-    gap: var(--space-7);
-  }
-
   .about-copy p {
     max-width: var(--measure);
   }
@@ -136,6 +96,7 @@ const starPath = 'M50,5 L61,39 L95,50 L61,61 L50,95 L39,61 L5,50 L39,39 Z';
     margin-top: var(--space-6);
     display: grid;
     gap: var(--space-3);
+    max-width: var(--content-width);
   }
 
   .skill-group {
@@ -155,54 +116,6 @@ const starPath = 'M50,5 L61,39 L95,50 L61,61 L50,95 L39,61 L5,50 L39,39 Z';
     margin: 0;
     font-size: var(--text-xs);
     opacity: 0.8;
-  }
-
-  .bio-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-md);
-    padding: var(--space-6);
-    align-self: start;
-  }
-
-  .bio-card-label {
-    font-size: var(--text-xs);
-    color: var(--color-signal);
-    margin: 0 0 var(--space-3);
-  }
-
-  .bio-text {
-    font-size: var(--text-xs);
-    line-height: var(--leading-relaxed);
-    margin: 0 0 var(--space-5);
-  }
-
-  .bio-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-line);
-    color: var(--color-text);
-    background: transparent;
-    font-size: var(--text-xs);
-    font-family: var(--font-mono);
-    cursor: pointer;
-    text-decoration: none;
-    transition: border-color var(--duration-fast) var(--ease-standard),
-      color var(--duration-fast) var(--ease-standard);
-  }
-
-  .btn:hover {
-    border-color: var(--color-signal);
-    color: var(--color-signal);
   }
 
   .overview-cards {
@@ -236,12 +149,6 @@ const starPath = 'M50,5 L61,39 L95,50 L61,61 L50,95 L39,61 L5,50 L39,39 Z';
     font-weight: 500;
     color: var(--color-text);
     text-align: center;
-  }
-
-  @media (min-width: 900px) {
-    .about-grid {
-      grid-template-columns: 1.4fr 1fr;
-    }
   }
 
   @media (min-width: 640px) {
