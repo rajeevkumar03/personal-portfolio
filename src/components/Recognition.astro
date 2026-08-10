@@ -1,0 +1,107 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { credentials } from '../data/credentials';
+import { talks } from '../data/talks';
+import { volunteering } from '../data/volunteering';
+
+const groupLabels: Record<string, string> = {
+  fellowship: 'Fellowships & senior memberships',
+  membership: 'Professional memberships',
+  certification: 'Certifications',
+  course: 'Courses',
+  honor: 'Honors',
+};
+
+const order = ['fellowship', 'membership', 'honor', 'certification', 'course'] as const;
+const grouped = order
+  .map((type) => ({ type, items: credentials.filter((c) => c.type === type) }))
+  .filter((g) => g.items.length > 0);
+---
+
+<section id="recognition" class="container recognition">
+  <SectionHeading slug="recognition" title="Recognition" lede="Fellowships, memberships, and certifications." />
+
+  <div class="groups">
+    {
+      grouped.map((g) => (
+        <div class="group">
+          <p class="group-label numeric">{groupLabels[g.type]}</p>
+          <ul class="badges">
+            {g.items.map((c) => (
+              <li class="badge">{c.name}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  {
+    talks.length > 0 && (
+      <div class="subsection">
+        <h3>Talks</h3>
+        <ul>
+          {talks.map((t) => (
+            <li>
+              {t.title} — {t.venue}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    volunteering.length > 0 && (
+      <div class="subsection">
+        <h3>Volunteering</h3>
+        <ul>
+          {volunteering.map((v) => (
+            <li>
+              {v.role}, {v.organization}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .recognition {
+    padding-block: var(--space-9);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .groups {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .group-label {
+    color: var(--color-signal);
+    font-size: var(--text-xs);
+    margin-bottom: var(--space-3);
+  }
+
+  .badges {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .badge {
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-xs);
+    background: var(--color-surface);
+  }
+
+  .subsection {
+    margin-top: var(--space-7);
+  }
+</style>

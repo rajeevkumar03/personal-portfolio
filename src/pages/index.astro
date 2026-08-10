@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Career from '../components/Career.astro';
+import ResearchTeaser from '../components/ResearchTeaser.astro';
+import Recognition from '../components/Recognition.astro';
+import Education from '../components/Education.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={`${site.name} — Data Scientist`} description={site.headline} path="/">
+  <Hero />
+  <About />
+  <Career />
+  <ResearchTeaser />
+  <Recognition />
+  <Education />
+</BaseLayout>

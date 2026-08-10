@@ -1,0 +1,35 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  lede?: string;
+}
+const { slug, title, lede } = Astro.props;
+---
+
+<div class="section-heading">
+  <p class="numeric slug" aria-hidden="true">// {slug}</p>
+  <h2>{title}</h2>
+  {lede && <p class="lede">{lede}</p>}
+</div>
+
+<style>
+  .section-heading {
+    margin-bottom: var(--space-6);
+  }
+
+  .slug {
+    color: var(--color-signal);
+    font-size: var(--text-xs);
+    margin-bottom: var(--space-2);
+  }
+
+  h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .lede {
+    max-width: var(--measure);
+    opacity: 0.8;
+  }
+</style>

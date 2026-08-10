@@ -1,0 +1,21 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# env
+.env
+.env.production
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# local tooling config
+.claude/

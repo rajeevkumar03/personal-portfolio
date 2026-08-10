@@ -1,0 +1,125 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { publications, scholarMetrics } from '../data/publications';
+import { withBase } from '../lib/paths';
+
+const topCited = [...publications]
+  .sort((a, b) => (b.citations ?? 0) - (a.citations ?? 0))
+  .slice(0, 5);
+---
+
+<section id="research" class="container research">
+  <SectionHeading
+    slug="research"
+    title="Research"
+    lede="Peer-reviewed work in machine learning, NLP, and AI safety, alongside the day job."
+  />
+
+  <div class="metrics">
+    <div class="metric">
+      <p class="numeric metric-value">{scholarMetrics.totalCitations}</p>
+      <p class="metric-label">citations</p>
+    </div>
+    <div class="metric">
+      <p class="numeric metric-value">{scholarMetrics.hIndex}</p>
+      <p class="metric-label">h-index</p>
+    </div>
+    <div class="metric">
+      <p class="numeric metric-value">{scholarMetrics.i10Index}</p>
+      <p class="metric-label">i10-index</p>
+    </div>
+    <div class="metric">
+      <p class="numeric metric-value">{publications.length}</p>
+      <p class="metric-label">publications</p>
+    </div>
+  </div>
+
+  <ul class="pub-list">
+    {
+      topCited.map((pub) => (
+        <li class="pub">
+          <p class="pub-title">{pub.title}</p>
+          <p class="pub-meta">
+            {pub.venue && <span>{pub.venue} · </span>}
+            <span class="numeric">{pub.year}</span>
+            {typeof pub.citations === 'number' && (
+              <span class="numeric pub-citations"> · {pub.citations} citations</span>
+            )}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <a class="view-all" href={withBase('/publications')}>
+    View all {publications.length} publications →
+  </a>
+</section>
+
+<style>
+  .research {
+    padding-block: var(--space-9);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+    margin-bottom: var(--space-7);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .metric-value {
+    font-size: var(--text-2xl);
+    color: var(--color-warm);
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .metric-label {
+    margin: 0;
+    font-size: var(--text-xs);
+    opacity: 0.6;
+    font-family: var(--font-mono);
+  }
+
+  .pub-list {
+    list-style: none;
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .pub-title {
+    margin: 0 0 var(--space-1);
+    font-weight: 500;
+    font-size: var(--text-sm);
+    max-width: var(--measure);
+  }
+
+  .pub-meta {
+    margin: 0;
+    font-size: var(--text-xs);
+    opacity: 0.7;
+  }
+
+  .pub-citations {
+    color: var(--color-signal);
+  }
+
+  .view-all {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+
+  @media (min-width: 640px) {
+    .metrics {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

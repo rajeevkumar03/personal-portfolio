@@ -1,0 +1,80 @@
+/* Design tokens — "night shift" concept. Dark-only by design (not a light
+   theme with dark added on top): the command-palette nav is the reason —
+   that pattern lives naturally in dark, code-tool UI (VS Code, Raycast,
+   Linear), so the mood and the interaction reinforce each other instead of
+   being decoration layered over a generic light template.
+
+   Contrast verified (WCAG relative-luminance formula, not eyeballed):
+   text/void 15.6:1, signal/void 11:1, warm/void 9.5:1 — all clear AAA for
+   body text. `line` is deliberately low-contrast (1.3:1) since it's only
+   ever a subtle divider — never use it for focus rings or anything that
+   needs to read as interactive; use `signal` for those. */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- color ---- */
+  --color-void: #0b0e13; /* background */
+  --color-text: #e4e7eb; /* primary text */
+  --color-signal: #7dd3c0; /* accent — data/interactive: links, focus, palette highlights */
+  --color-warm: #e8a87c; /* accent — human-facing: testimonial-style credibility, people content */
+  --color-line: #232a33; /* dividers only — not accessible enough for focus/interactive use */
+  --color-surface: #141920; /* raised panels: palette, cards */
+  --color-danger: #e08376;
+
+  /* ---- type ---- */
+  --font-display: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --text-xs: 0.875rem; /* 14px */
+  --text-sm: 1rem; /* 16px — body minimum */
+  --text-md: 1.125rem; /* 18px */
+  --text-lg: 1.375rem; /* 22px */
+  --text-xl: 1.75rem; /* 28px */
+  --text-2xl: 2.25rem; /* 36px */
+  --text-3xl: 3rem; /* 48px */
+  --text-4xl: clamp(2.25rem, 4vw + 1rem, 3.75rem); /* hero name — smaller ceiling than a serif display since mono is wider per-character */
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  /* ---- space (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* ---- layout ---- */
+  --measure: 66ch;
+  --content-width: 46rem;
+  --page-width: 78rem;
+  --rail-width: 3.5rem; /* minimal tick-mark rail — much narrower than site 1's labeled rail on purpose */
+
+  /* ---- radius / motion ---- */
+  --radius-sm: 3px;
+  --radius-md: 8px;
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-palette: 260ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  --z-nav: 100;
+  --z-palette: 1000;
+  --z-skip-link: 1100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-palette: 0ms;
+  }
+}
