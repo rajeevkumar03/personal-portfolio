@@ -20,17 +20,26 @@ import tiaaLogo from '../assets/logos/tiaa.png';
 import unccLogo from '../assets/logos/uncc.png';
 import wnsLogo from '../assets/logos/wns.png';
 
-const logoByRoleId: Record<string, ImageMetadata> = {
-  'mobility-global': mobilityGlobalLogo,
-  'sp-global': spGlobalLogo,
-  'infosys-data-scientist': infosysLogo,
-  'infosys-business-tech-analyst': infosysLogo,
-  'infosys-tech-analyst': infosysLogo,
-  'infosys-senior-swe': infosysLogo,
-  'infosys-swe': infosysLogo,
-  tiaa: tiaaLogo,
-  'uncc-ta': unccLogo,
-  wns: wnsLogo,
+interface LogoEntry {
+  src: ImageMetadata;
+  // Infosys/UNCC/WNS logos already have their own solid background baked
+  // into the image — padding + contain double-framed them (white gap
+  // around an already-framed logo). Mobility Global/S&P Global/TIAA are
+  // transparent marks that still need the padded white chip for contrast.
+  fill: boolean;
+}
+
+const logoByRoleId: Record<string, LogoEntry> = {
+  'mobility-global': { src: mobilityGlobalLogo, fill: false },
+  'sp-global': { src: spGlobalLogo, fill: false },
+  'infosys-data-scientist': { src: infosysLogo, fill: true },
+  'infosys-business-tech-analyst': { src: infosysLogo, fill: true },
+  'infosys-tech-analyst': { src: infosysLogo, fill: true },
+  'infosys-senior-swe': { src: infosysLogo, fill: true },
+  'infosys-swe': { src: infosysLogo, fill: true },
+  tiaa: { src: tiaaLogo, fill: false },
+  'uncc-ta': { src: unccLogo, fill: true },
+  wns: { src: wnsLogo, fill: true },
 };
 ---
 
@@ -61,11 +70,11 @@ const logoByRoleId: Record<string, ImageMetadata> = {
             <span class="role-badge">
               {logoByRoleId[role.id] && (
                 <Image
-                  src={logoByRoleId[role.id]}
+                  src={logoByRoleId[role.id].src}
                   alt={`${role.organization} logo`}
                   width={240}
                   height={120}
-                  class="role-badge-logo"
+                  class={`role-badge-logo ${logoByRoleId[role.id].fill ? 'role-badge-logo--fill' : ''}`}
                 />
               )}
             </span>
@@ -141,6 +150,13 @@ const logoByRoleId: Record<string, ImageMetadata> = {
     height: 100%;
     object-fit: contain;
     padding: 8px;
+  }
+
+  /* Logos that already carry their own solid background — fill the chip
+     edge to edge instead of floating padded inside a second white frame. */
+  .role-badge-logo--fill {
+    object-fit: cover;
+    padding: 0;
   }
 
   .role-date {
