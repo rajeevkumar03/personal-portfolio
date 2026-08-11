@@ -63,8 +63,8 @@ const logoByRoleId: Record<string, ImageMetadata> = {
                 <Image
                   src={logoByRoleId[role.id]}
                   alt={`${role.organization} logo`}
-                  width={64}
-                  height={64}
+                  width={240}
+                  height={120}
                   class="role-badge-logo"
                 />
               )}
@@ -95,7 +95,7 @@ const logoByRoleId: Record<string, ImageMetadata> = {
   .timeline::before {
     content: '';
     position: absolute;
-    left: 1.5rem;
+    left: 3.25rem;
     top: 0;
     bottom: 0;
     width: 2px;
@@ -105,7 +105,7 @@ const logoByRoleId: Record<string, ImageMetadata> = {
   .role {
     position: relative;
     display: grid;
-    grid-template-columns: 3rem 1fr;
+    grid-template-columns: 6.5rem 1fr;
     gap: var(--space-4);
     align-items: start;
     padding-bottom: var(--space-8);
@@ -119,10 +119,14 @@ const logoByRoleId: Record<string, ImageMetadata> = {
     z-index: 1;
   }
 
+  /* Wide rounded chip, not a circle — these are wordmark logos (2:1 to
+     3:1 aspect), and a circle forced them down to whatever fit its width,
+     wasting most of the circle as empty space. This shape actually fits
+     the logos instead of just being bigger. */
   .role-badge {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
+    width: 6rem;
+    height: 3.5rem;
+    border-radius: var(--radius-md);
     background: #ffffff;
     border: 2px solid var(--color-overview-border);
     display: flex;
@@ -136,7 +140,7 @@ const logoByRoleId: Record<string, ImageMetadata> = {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 6px;
+    padding: 8px;
   }
 
   .role-date {
@@ -205,7 +209,7 @@ const logoByRoleId: Record<string, ImageMetadata> = {
     }
 
     .role {
-      grid-template-columns: 1fr 3rem 1fr;
+      grid-template-columns: 1fr 6.5rem 1fr;
       column-gap: var(--space-6);
     }
 
