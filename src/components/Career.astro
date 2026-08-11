@@ -5,11 +5,33 @@
 // (current role first, most recent → oldest) per the user's explicit
 // instruction — the reference itself runs oldest-first, this doesn't.
 //
-// Badges are two-letter initials, not real company logos — this project
-// doesn't source/embed trademarked marks it doesn't have rights to.
+// Badges use the real company logos the user supplied (src/assets/logos/,
+// pre-cropped by scripts/crop-logos.mjs), on a white chip for contrast —
+// same treatment the reference site itself uses for company marks.
+import { Image } from 'astro:assets';
 import SectionHeading from './SectionHeading.astro';
 import { roles } from '../data/roles';
-import { yearRange, orgInitials } from '../lib/format';
+import { yearRange } from '../lib/format';
+
+import mobilityGlobalLogo from '../assets/logos/mobility-global.png';
+import spGlobalLogo from '../assets/logos/sp-global.png';
+import infosysLogo from '../assets/logos/infosys.png';
+import tiaaLogo from '../assets/logos/tiaa.png';
+import unccLogo from '../assets/logos/uncc.png';
+import wnsLogo from '../assets/logos/wns.png';
+
+const logoByRoleId: Record<string, ImageMetadata> = {
+  'mobility-global': mobilityGlobalLogo,
+  'sp-global': spGlobalLogo,
+  'infosys-data-scientist': infosysLogo,
+  'infosys-business-tech-analyst': infosysLogo,
+  'infosys-tech-analyst': infosysLogo,
+  'infosys-senior-swe': infosysLogo,
+  'infosys-swe': infosysLogo,
+  tiaa: tiaaLogo,
+  'uncc-ta': unccLogo,
+  wns: wnsLogo,
+};
 ---
 
 <section id="career" class="container career">
@@ -36,7 +58,17 @@ import { yearRange, orgInitials } from '../lib/format';
           </div>
 
           <div class="role-marker">
-            <span class="role-badge">{orgInitials(role.organization)}</span>
+            <span class="role-badge">
+              {logoByRoleId[role.id] && (
+                <Image
+                  src={logoByRoleId[role.id]}
+                  alt={`${role.organization} logo`}
+                  width={64}
+                  height={64}
+                  class="role-badge-logo"
+                />
+              )}
+            </span>
           </div>
 
           <p class="role-date numeric">{yearRange(role.start, role.end)}</p>
@@ -63,7 +95,7 @@ import { yearRange, orgInitials } from '../lib/format';
   .timeline::before {
     content: '';
     position: absolute;
-    left: 1.25rem;
+    left: 1.5rem;
     top: 0;
     bottom: 0;
     width: 2px;
@@ -73,7 +105,7 @@ import { yearRange, orgInitials } from '../lib/format';
   .role {
     position: relative;
     display: grid;
-    grid-template-columns: 2.5rem 1fr;
+    grid-template-columns: 3rem 1fr;
     gap: var(--space-4);
     align-items: start;
     padding-bottom: var(--space-8);
@@ -88,17 +120,23 @@ import { yearRange, orgInitials } from '../lib/format';
   }
 
   .role-badge {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 3rem;
+    height: 3rem;
     border-radius: 50%;
-    background: var(--color-overview-surface);
+    background: #ffffff;
     border: 2px solid var(--color-overview-border);
-    color: var(--color-text);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.7rem;
-    font-weight: 700;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .role-badge-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 6px;
   }
 
   .role-date {

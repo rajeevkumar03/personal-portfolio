@@ -19,3 +19,7 @@ npm-debug.log*
 
 # local tooling config
 .claude/
+
+# raw source logo images (huge, mostly-blank canvases) — cropped versions
+# actually used by the build live in src/assets/logos/
+/*-logo.png
