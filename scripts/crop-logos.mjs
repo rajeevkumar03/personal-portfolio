@@ -6,12 +6,16 @@ import sharp from 'sharp';
 import { existsSync } from 'fs';
 
 const logos = [
-  { src: 'mobility-global-logo.png', out: 'src/assets/logos/mobility-global.png' },
-  { src: 'sp-global-logo.png', out: 'src/assets/logos/sp-global.png' },
-  { src: 'infosys-logo.png', out: 'src/assets/logos/infosys.png' },
-  { src: 'tiaa-logo.png', out: 'src/assets/logos/tiaa.png' },
-  { src: 'uncc-logo.png', out: 'src/assets/logos/uncc.png' },
-  { src: 'wns-logo.png', out: 'src/assets/logos/wns.png' },
+  { src: 'mobility-global-logo.png', out: 'src/assets/logos/mobility-global.png', margin: 0.08 },
+  { src: 'sp-global-logo.png', out: 'src/assets/logos/sp-global.png', margin: 0.08 },
+  // These three are displayed with object-fit:cover (they carry their own
+  // solid background and fill the badge edge to edge, no padding) — any
+  // margin here becomes a permanent sliver of background baked into the
+  // file that cover can shrink but never fully eliminate. Zero margin.
+  { src: 'infosys-logo.png', out: 'src/assets/logos/infosys.png', margin: 0 },
+  { src: 'tiaa-logo.png', out: 'src/assets/logos/tiaa.png', margin: 0.08 },
+  { src: 'uncc-logo.png', out: 'src/assets/logos/uncc.png', margin: 0 },
+  { src: 'wns-logo.png', out: 'src/assets/logos/wns.png', margin: 0 },
 ];
 
 async function boundingBox(src) {
@@ -37,17 +41,22 @@ async function boundingBox(src) {
   return { minX, minY, maxX, maxY, width, height };
 }
 
-for (const { src, out } of logos) {
+for (const { src, out, margin: marginRatio } of logos) {
   if (!existsSync(src)) {
     console.log('MISSING', src);
     continue;
   }
   const box = await boundingBox(src);
-  const margin = Math.round(Math.max(box.maxX - box.minX, box.maxY - box.minY) * 0.08);
-  const left = Math.max(0, box.minX - margin);
-  const top = Math.max(0, box.minY - margin);
-  const width = Math.min(box.width - left, box.maxX - box.minX + margin * 2);
-  const height = Math.min(box.height - top, box.maxY - box.minY + margin * 2);
+  // Per-axis margin, not a single value based on whichever axis is
+  // larger — these logos are wide and short, so a shared margin computed
+  // from width was blowing out the vertical padding (left a ~25-37%
+  // white band at the bottom of Infosys/UNCC/WNS after crop).
+  const marginX = Math.round((box.maxX - box.minX) * marginRatio);
+  const marginY = Math.round((box.maxY - box.minY) * marginRatio);
+  const left = Math.max(0, box.minX - marginX);
+  const top = Math.max(0, box.minY - marginY);
+  const width = Math.min(box.width - left, box.maxX - box.minX + marginX * 2);
+  const height = Math.min(box.height - top, box.maxY - box.minY + marginY * 2);
 
   await sharp(src)
     .extract({ left, top, width, height })
