@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import headshot from '../assets/headshot.jpg';
 import { site } from '../data/site';
+import DataDecisionGraphic from './DataDecisionGraphic.astro';
 ---
 
 <section class="hero container">
@@ -10,6 +11,7 @@ import { site } from '../data/site';
       Hi, I'm <span class="name-highlight">{site.name.split(' ')[0]}</span>
     </h1>
     <p class="tagline">I turn data into decisions</p>
+    <DataDecisionGraphic />
   </div>
 
   <Image
