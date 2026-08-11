@@ -22,10 +22,13 @@ import wnsLogo from '../assets/logos/wns.png';
 
 interface LogoEntry {
   src: ImageMetadata;
-  // Infosys/UNCC/WNS logos already have their own solid background baked
-  // into the image — padding + contain double-framed them (white gap
-  // around an already-framed logo). Mobility Global/S&P Global/TIAA are
-  // transparent marks that still need the padded white chip for contrast.
+  // Infosys/WNS logos have their own solid background baked into the
+  // image — padding + contain double-framed them (white gap around an
+  // already-framed logo), so they fill the badge edge to edge instead.
+  // Mobility Global/S&P Global/TIAA/UNCC are transparent marks that need
+  // the padded white chip for contrast. UNCC's source changed from a
+  // solid green box to a transparent stacked mark, so it moved from the
+  // fill group to this one.
   fill: boolean;
 }
 
@@ -38,7 +41,7 @@ const logoByRoleId: Record<string, LogoEntry> = {
   'infosys-senior-swe': { src: infosysLogo, fill: true },
   'infosys-swe': { src: infosysLogo, fill: true },
   tiaa: { src: tiaaLogo, fill: false },
-  'uncc-ta': { src: unccLogo, fill: true },
+  'uncc-ta': { src: unccLogo, fill: false },
   wns: { src: wnsLogo, fill: true },
 };
 ---

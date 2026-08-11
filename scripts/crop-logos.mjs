@@ -8,13 +8,17 @@ import { existsSync } from 'fs';
 const logos = [
   { src: 'mobility-global-logo.png', out: 'src/assets/logos/mobility-global.png', margin: 0.08 },
   { src: 'sp-global-logo.png', out: 'src/assets/logos/sp-global.png', margin: 0.08 },
-  // These three are displayed with object-fit:cover (they carry their own
-  // solid background and fill the badge edge to edge, no padding) — any
-  // margin here becomes a permanent sliver of background baked into the
-  // file that cover can shrink but never fully eliminate. Zero margin.
+  // These are displayed with object-fit:cover (they carry their own solid
+  // background and fill the badge edge to edge, no padding) — any margin
+  // here becomes a permanent sliver of background baked into the file
+  // that cover can shrink but never fully eliminate. Zero margin.
   { src: 'infosys-logo.png', out: 'src/assets/logos/infosys.png', margin: 0 },
   { src: 'tiaa-logo.png', out: 'src/assets/logos/tiaa.png', margin: 0.08 },
-  { src: 'uncc-logo.png', out: 'src/assets/logos/uncc.png', margin: 0 },
+  // UNCC's new source is a transparent, tall stacked mark (icon + two
+  // lines of text) — not a self-contained colored box like before, so it
+  // moved to the contain+padding+white-chip group (see Career.astro's
+  // logoByRoleId `fill` flag) instead of cover.
+  { src: 'uncc-logo.png', out: 'src/assets/logos/uncc.png', margin: 0.08 },
   { src: 'wns-logo.png', out: 'src/assets/logos/wns.png', margin: 0 },
 ];
 
