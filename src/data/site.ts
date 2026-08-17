@@ -10,12 +10,13 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/meetu30',
   scholar: 'https://scholar.google.com/citations?user=hoeGbzUAAAAJ&hl=en',
 
-  headline: 'Data scientist turning large-scale data into decisions that ship',
+  headline: 'Sr data scientist turning large-scale data into decisions that ship',
 
   // Rotating identity ticker for the hero — cycles through facets of her
-  // actual title/headline/credentials rather than one flat label.
+  // actual title/headline/credentials rather than one flat label. Unused
+  // in the current design (hero dropped the ticker), kept as content data.
   identityTicker: [
-    'Data Scientist',
+    'Sr Data Scientist',
     'PhD Researcher',
     'IEEE Senior Member',
     'IETE Fellow',

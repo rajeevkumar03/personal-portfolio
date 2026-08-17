@@ -1,7 +1,6 @@
 ---
 import SectionHeading from './SectionHeading.astro';
 import { site } from '../data/site';
-import { skillGroups } from '../data/skills';
 
 // "Overview" cards — their reference renders these as rotating WebGL/canvas
 // 3D icon models (teal-bordered card, purple-navy fill, iridescent gem).
@@ -28,17 +27,6 @@ const starPath = 'M50,5 L61,39 L95,50 L61,61 L50,95 L39,61 L5,50 L39,39 Z';
 
   <div class="about-copy">
     {site.aboutParagraphs.map((p) => <p>{p}</p>)}
-
-    <div class="skills">
-      {
-        skillGroups.map((group) => (
-          <div class="skill-group">
-            <p class="skill-label numeric">{group.group}</p>
-            <p class="skill-items">{group.items.join(' · ')}</p>
-          </div>
-        ))
-      }
-    </div>
   </div>
 
   <ul class="overview-cards" aria-label="Highlighted skills">
@@ -74,32 +62,6 @@ const starPath = 'M50,5 L61,39 L95,50 L61,61 L50,95 L39,61 L5,50 L39,39 Z';
 
   .about-copy p {
     max-width: var(--measure);
-  }
-
-  .skills {
-    margin-top: var(--space-6);
-    display: grid;
-    gap: var(--space-3);
-    max-width: var(--content-width);
-  }
-
-  .skill-group {
-    display: grid;
-    grid-template-columns: 10rem 1fr;
-    gap: var(--space-3);
-    padding-block: var(--space-2);
-    border-top: 1px solid var(--color-line);
-  }
-
-  .skill-label {
-    color: var(--color-signal);
-    font-size: var(--text-xs);
-  }
-
-  .skill-items {
-    margin: 0;
-    font-size: var(--text-xs);
-    opacity: 0.8;
   }
 
   .overview-cards {
